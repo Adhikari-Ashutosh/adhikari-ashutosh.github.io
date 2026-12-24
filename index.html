@@ -46,7 +46,7 @@
 }
 </script>
 <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=36">
+<link rel="stylesheet" href="css/site.css?v=37">
 </head>
 <body>
 <a class="skip" href="#now">Skip to content</a>
@@ -55,7 +55,7 @@
   <div class="mark" id="top" style="--i: 0"></div>
   <div class="tab masthead" style="--i: 0">
     <div class="wrap cap">
-      <a class="home" href="#top">Ashutosh Adhikari</a>
+      <a class="home" href="#top" aria-label="Ashutosh Adhikari">Ashutosh<span class="surname"> Adhikari</span></a>
       <nav class="links" aria-label="Elsewhere">
         <a href="https://github.com/Adhikari-Ashutosh" data-tone="github" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/adhikari-ashutosh" data-tone="linkedin" target="_blank" rel="noopener">LinkedIn</a>
@@ -96,7 +96,7 @@
   </header>
 
   <div class="mark" id="now" style="--i: 1"></div>
-  <a class="tab" href="#now" style="--i: 1"><div class="wrap section-cap"><h2 id="now-title">Now</h2><span>October 2026</span></div></a>
+  <a class="tab" href="#now" style="--i: 1"><div class="wrap section-cap"><h2 id="now-title">Now</h2><span class="when">December 2026</span></div></a>
   <section class="sheet section" style="--i: 1" aria-labelledby="now-title">
     <div class="wrap">
       <div class="section-body">
@@ -111,7 +111,7 @@
           </div>
           <div class="row">
             <dt>In school</dt>
-            <dd>Advanced Linear Algebra, my first course in UT Austin’s M.S. in Computer Science.</dd>
+            <dd>UT Austin’s M.S. in Computer Science. I’ve just finished my first course, Advanced Linear Algebra.</dd>
           </div>
         </dl>
       </div>
@@ -119,7 +119,7 @@
   </section>
 
   <div class="mark" id="work" style="--i: 2"></div>
-  <a class="tab" href="#work" style="--i: 2"><div class="wrap section-cap"><h2 id="work-title">Work</h2><span>Speech recognition at BharatGen, from data to serving</span></div></a>
+  <a class="tab" href="#work" style="--i: 2"><div class="wrap section-cap"><h2 id="work-title">Work</h2><span>Speech recognition at BharatGen, from training to serving</span></div></a>
   <section class="sheet section" style="--i: 2" aria-labelledby="work-title">
     <div class="wrap">
       <div class="section-body split">
@@ -127,11 +127,15 @@
         <dl class="rows work">
           <div class="row">
             <dt>Released models</dt>
-            <dd><span data-work="shrutam2">Contributed to <a href="https://huggingface.co/bharatgenai/Shrutam-2" target="_blank" rel="noopener">Shrutam-2</a>, BharatGen’s LLM-based speech recognizer.</span> <span data-work="hindi">Co-trained Shrutam-HindiASR-1.0, an E-Branchformer model at 11.58 WER on Vistaar Hindi (13.6 for IndicWhisper)</span>, and <span data-work="espnet">wrote the ESPnet branch it runs inference on</span>.</dd>
+            <dd><span data-work="shrutam2">Contributed to <a href="https://huggingface.co/bharatgenai/Shrutam-2" target="_blank" rel="noopener">Shrutam-2</a>, BharatGen’s LLM-based speech recognizer.</span> <span data-work="hindi">Co-trained <a href="https://huggingface.co/bharatgenai/Shrutam-HindiASR-1.0" target="_blank" rel="noopener">Shrutam-HindiASR-1.0</a>, an E-Branchformer model at 11.58 WER on Vistaar Hindi (13.6 for IndicWhisper)</span>, and <span data-work="espnet">wrote the <a href="https://github.com/Adhikari-Ashutosh/espnet/tree/lazy-infer" target="_blank" rel="noopener">ESPnet branch</a> it runs on</span>.</dd>
           </div>
           <div class="row">
-            <dt>Data and training</dt>
-            <dd>Curated and quality-filtered 40,000+ hours of speech with WER-based scoring, and <span data-work="training">ran multi-GPU, multi-node training with NVIDIA NeMo</span>.</dd>
+            <dt>Training</dt>
+            <dd><span data-work="training">Ran multi-GPU, multi-node training with NVIDIA NeMo</span>, and curated and quality-filtered 40,000+ hours of speech with WER-based scoring.</dd>
+          </div>
+          <div class="row">
+            <dt>Research</dt>
+            <dd><span data-work="research">LLM-based correction of ASR output, and code-switched ASR.</span> The code-switching paper is under review at ICASSP 2027.</dd>
           </div>
           <div class="row">
             <dt>Serving</dt>
@@ -140,10 +144,6 @@
           <div class="row">
             <dt>Evaluation</dt>
             <dd><span data-work="eval">Built WER and CER evaluation pipelines across Whisper, Conformer and Branchformer models.</span></dd>
-          </div>
-          <div class="row">
-            <dt>Research</dt>
-            <dd><span data-work="research">LLM-based correction of ASR output, and code-switched ASR.</span> Both are papers under review.</dd>
           </div>
           <div class="row">
             <dt>Before</dt>
@@ -155,15 +155,15 @@
           <dl class="rows">
             <div class="row">
               <dt>Speech</dt>
-              <dd><ul class="chips"><li data-work="training" tabindex="0">NVIDIA NeMo</li><li data-work="espnet iitb" tabindex="0">ESPnet</li><li data-work="shrutam2 eval iitb" tabindex="0">Conformer</li><li data-work="hindi" tabindex="0">E-Branchformer</li><li data-work="shrutam2" tabindex="0">LLM-based ASR</li><li data-work="research" tabindex="0">CTC</li><li data-work="research" tabindex="0">RNN-T</li><li data-work="eval" tabindex="0">Whisper</li><li data-work="vits" tabindex="0">VITS</li><li data-work="serving" tabindex="0">Silero VAD</li><li data-work="role" tabindex="0">torchaudio</li></ul></dd>
+              <dd><ul class="chips"><li data-work="training" tabindex="-1">NVIDIA NeMo</li><li data-work="espnet iitb" tabindex="-1">ESPnet</li><li data-work="shrutam2 eval iitb" tabindex="-1">Conformer</li><li data-work="hindi" tabindex="-1">E-Branchformer</li><li data-work="shrutam2" tabindex="-1">LLM-based ASR</li><li data-work="research" tabindex="-1">CTC</li><li data-work="research" tabindex="-1">RNN-T</li><li data-work="eval" tabindex="-1">Whisper</li><li data-work="vits" tabindex="-1">VITS</li><li data-work="serving" tabindex="-1">Silero VAD</li><li data-work="role" tabindex="-1">torchaudio</li></ul></dd>
             </div>
             <div class="row">
               <dt>Training</dt>
-              <dd><ul class="chips"><li data-work="training" tabindex="0">PyTorch</li><li data-work="role" tabindex="0">Hugging Face Transformers</li><li data-work="training" tabindex="0">CUDA</li><li data-work="training" tabindex="0">Multi-GPU, multi-node</li><li data-work="shrutam2 research" tabindex="0">Mixture of experts</li><li data-work="role" tabindex="0">Quantization-aware training</li></ul></dd>
+              <dd><ul class="chips"><li data-work="training" tabindex="-1">PyTorch</li><li data-work="role" tabindex="-1">Hugging Face Transformers</li><li data-work="training" tabindex="-1">CUDA</li><li data-work="training" tabindex="-1">Multi-GPU, multi-node</li><li data-work="shrutam2 research" tabindex="-1">Mixture of experts</li><li data-work="role" tabindex="-1">Quantization-aware training</li></ul></dd>
             </div>
             <div class="row">
               <dt>Languages</dt>
-              <dd><ul class="chips"><li data-work="eval research serving ratings" tabindex="0">Python</li><li data-work="role" tabindex="0">Bash</li></ul></dd>
+              <dd><ul class="chips"><li data-work="eval research serving ratings" tabindex="-1">Python</li><li data-work="role" tabindex="-1">Bash</li></ul></dd>
             </div>
           </dl>
         </div>
@@ -172,23 +172,23 @@
   </section>
 
   <div class="mark" id="papers" style="--i: 3"></div>
-  <a class="tab" href="#papers" style="--i: 3"><div class="wrap section-cap"><h2 id="papers-title">Papers</h2><span>Two under review, and a book chapter</span></div></a>
+  <a class="tab" href="#papers" style="--i: 3"><div class="wrap section-cap"><h2 id="papers-title">Papers</h2><span>One under review, one unpublished, and a book chapter</span></div></a>
   <section class="sheet section" style="--i: 3" aria-labelledby="papers-title">
     <div class="wrap">
       <div class="section-body">
         <dl class="rows">
           <div class="row">
-            <dt>EACL 2027</dt>
-            <dd>
-              <span class="title">SpanMoE-ASR: Span-Constrained Mixture-of-Experts for Controllable Indic ASR Post-Correction</span>
-              <span class="meta">I. Palicha, <b>A. V. Adhikari</b>, R. Kumar, S. Santhiappan, G. Ramakrishnan. Under review, Industry Track</span>
-            </dd>
-          </div>
-          <div class="row">
             <dt>ICASSP 2027</dt>
             <dd>
               <span class="title">A Learnable Router Layer for Low-Rank Mixture-of-Experts in Hindi-English Code-Switching ASR</span>
               <span class="meta">N. Mandloi, M. Kopikar, A. Singh, <b>A. Adhikari</b>, K. C. Narendra. Under review</span>
+            </dd>
+          </div>
+          <div class="row">
+            <dt>2026</dt>
+            <dd>
+              <span class="title">SpanMoE-ASR: Span-Constrained Mixture-of-Experts for Controllable Indic ASR Post-Correction</span>
+              <span class="meta">I. Palicha, <b>A. V. Adhikari</b>, R. Kumar, S. Santhiappan, G. Ramakrishnan. Unpublished manuscript</span>
             </dd>
           </div>
           <div class="row">
@@ -240,7 +240,7 @@
           <div>
             <p class="credit">The voice is President John F. Kennedy at Rice University, Houston, on 12 September 1962, recorded by the White House Communications Agency and in the public domain (<a href="https://www.jfklibrary.org/asset-viewer/archives/jfkwha-127-002" target="_blank" rel="noopener">JFK Library</a>). This copy is from <a href="https://commons.wikimedia.org/wiki/File:Jfk_rice_university_we_choose_to_go_to_the_moon.ogg" target="_blank" rel="noopener">Wikimedia Commons</a>. Words and pauses aligned with NVIDIA NeMo’s <a href="https://catalog.ngc.nvidia.com/orgs/nvidia/teams/nemo/models/stt_en_conformer_ctc_medium" target="_blank" rel="noopener">Conformer-CTC</a>, phones within each phrase with <a href="https://github.com/cmusphinx/pocketsphinx" target="_blank" rel="noopener">CMU PocketSphinx</a>.</p>
             <p class="aside">Plain HTML, CSS and JavaScript. Visits are counted with GoatCounter, without cookies.</p>
-            <p>Last updated 20 October 2026. © 2026 Ashutosh Adhikari. All rights reserved.</p>
+            <p>Last updated 24 December 2026. © 2026 Ashutosh Adhikari. All rights reserved.</p>
           </div>
         </footer>
     </div>
@@ -250,7 +250,7 @@
 
 
 <script type="module" src="js/site.js?v=28"></script>
-<script type="module" src="js/spectrogram.js?v=15"></script>
+<script type="module" src="js/spectrogram.js?v=16"></script>
 <script type="module" src="js/name.js?v=4"></script>
 <script type="module" src="js/globe.js?v=3"></script>
 <script data-goatcounter="https://aa-globe-track.goatcounter.com/count" async src="js/count.js?v=1"></script>

@@ -579,7 +579,12 @@ a:hover {
     display: none;
   }
 
-  .section-cap span {
+  .section-cap {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .section-cap span:not(.when) {
     display: none;
   }
 }
@@ -1097,6 +1102,24 @@ a:hover {
 
   .mail-icon {
     display: block;
+  }
+}
+
+/* Narrow phones: the first name alone, whole, beats both cut short. */
+@media (max-width: 480px) {
+  .surname {
+    display: none;
+  }
+}
+
+@media (max-width: 389px) {
+  .links > a,
+  .links > button {
+    padding: 6px;
+  }
+
+  .links {
+    margin-right: -6px;
   }
 }
 

@@ -18,7 +18,7 @@ const TIER_H = 24;
 // Phones are written in IPA, which needs a font with those letters.
 const IPA_FONT = 'ui-sans-serif, system-ui, "Segoe UI", Roboto, "Noto Sans", "DejaVu Sans", sans-serif';
 const PITCH_HI = 500; // pitch axis, log scale from PITCH_LO
-const MIN_RUN = 6; // shortest voiced stretch drawn, in frames
+const MIN_RUN = 7; // shortest voiced stretch drawn, in frames
 const LOW_END = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
 
 // ==== Display ==============================================================
@@ -82,7 +82,7 @@ async function start(figure) {
   const arrive = (frames, from) => {
     clipFrames.set(frames, from * FRAME);
     ready = from + frames.length / FRAME;
-    if (!from || ready === steps) update();
+    if (!primed && (ready >= view.frames || ready === steps)) prime();
   };
   let worker = null;
   try {
@@ -620,6 +620,19 @@ async function start(figure) {
     if (on) draw();
   }
 
+  // The plot opens already full, with the start of the clip on it, rather
+  // than scrolling in from an empty box.
+  let primed = false;
+
+  function prime() {
+    primed = true;
+    if (mode === "idle") {
+      feedClip(fed + Math.min(view.frames, ready) * HOP);
+      draw();
+    }
+    update();
+  }
+
   // Clock -------------------------------------------------------------------
 
   let running = false;
@@ -669,7 +682,7 @@ async function start(figure) {
 
   function update() {
     const motion = mode !== "idle" || !reduced.matches;
-    const on = (ready > 0 || mode === "mic") && !paused && motion && visible && !covered && !document.hidden;
+    const on = (primed || mode === "mic") && !paused && motion && visible && !covered && !document.hidden;
     if (!motion) still();
     if (on === running) return;
     running = on;
