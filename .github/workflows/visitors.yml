@@ -6,7 +6,7 @@ name: Visitors
 
 on:
   schedule:
-    # 00:53 UTC, 6:23 am in India.
+    # 00:53 UTC.
     - cron: "53 0 * * *"
   workflow_dispatch:
 

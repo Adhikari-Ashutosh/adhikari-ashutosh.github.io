@@ -1,4 +1,4 @@
-// Page behaviour: the sheet stack and the Mumbai clock, then the theme
+// Page behaviour: the sheet stack, then the theme
 // switch and the masthead links.
 
 const root = document.documentElement;
@@ -132,20 +132,6 @@ rows.forEach((row, r) => {
 // Audio can only start after a click or key press, so take the first one.
 for (const type of ["pointerdown", "keydown"]) {
   addEventListener(type, () => soundOn && loadKeys().then((k) => k.wake()), { capture: true });
-}
-
-// ==== Clock ================================================================
-
-const clock = document.querySelector(".clock");
-
-if (clock) {
-  const format = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Kolkata", hour: "numeric", minute: "2-digit" });
-  const tick = () => {
-    clock.textContent = `It’s ${format.format(new Date()).replace("AM", "am").replace("PM", "pm")} in Mumbai.`;
-    clock.hidden = false;
-    setTimeout(tick, 60000 - (Date.now() % 60000) + 50);
-  };
-  tick();
 }
 
 // ==== Theme ================================================================

@@ -503,9 +503,8 @@ a:hover {
   margin: 0 0 8px;
 }
 
-.clock {
-  color: var(--ink);
-  font-weight: 600;
+.colophon-text {
+  grid-column: 2;
 }
 
 @media (max-width: 760px) {

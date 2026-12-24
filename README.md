@@ -33,7 +33,7 @@ its script is served from this repository.
 index.html                the page
 404.html                  the not-found page
 css/site.css              all of the styles
-js/site.js                sheet stack, clock, theme button, link outlines
+js/site.js                sheet stack, theme button, link outlines
 js/spectrogram.js         the plot, its tiers and readout, sound and microphone
 js/dsp.js                 the analysis: log-mel features, pitch, formants, resampling
 js/analyser.js            a worker that runs the analysis off the main thread
