@@ -239,6 +239,7 @@ function start(heading) {
     g.font = `${condensed ? "semi-condensed " : ""}${style.fontWeight} ${state.fontSize}px ${style.fontFamily}`;
     const spacing = parseFloat(style.letterSpacing) || 0;
     const hasSpacing = "letterSpacing" in g;
+    if (condensed && "fontStretch" in g) g.fontStretch = "semi-condensed";
     if (hasSpacing) g.letterSpacing = `${spacing}px`;
     g.fillStyle = "#fff";
     g.textBaseline = "alphabetic";
@@ -250,18 +251,26 @@ function start(heading) {
       const x = r.left - box.left + state.pad;
       const y = r.top - box.top + state.pad + ascent;
       const word = span.textContent;
+      // Some browsers draw the font wider on a canvas than on the page,
+      // which would run one word into the next: fit each to its place.
+      const drawn = g.measureText(word).width + (hasSpacing ? 0 : spacing * word.length);
+      const fit = drawn > 0 ? r.width / drawn : 1;
+      g.save();
+      g.translate(x, y);
+      if (Math.abs(fit - 1) > 0.005) g.scale(fit, 1);
       if (hasSpacing) {
-        g.fillText(word, x, y);
+        g.fillText(word, 0, 0);
       } else {
         // Per-glyph fallback that keeps kerning: advance = width(ab) - width(b).
-        let pen = x;
+        let pen = 0;
         for (let i = 0; i < word.length; i++) {
-          g.fillText(word[i], pen, y);
+          g.fillText(word[i], pen, 0);
           const next = word[i + 1];
           pen += next ? g.measureText(word[i] + next).width - g.measureText(next).width : 0;
           pen += spacing;
         }
       }
+      g.restore();
     }
 
     // Position of the second word's first letter.
@@ -514,7 +523,11 @@ function start(heading) {
 
   // Setup --------------------------------------------------------------------
 
-  const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  // Wait for the name's own font, then for any others in flight.
+  const own = getComputedStyle(heading);
+  const ready = document.fonts?.load
+    ? document.fonts.load(`${own.fontWeight} 100px ${own.fontFamily}`, text).catch(() => {}).then(() => document.fonts.ready)
+    : Promise.resolve();
   ready.then(() => {
     readColors();
     build();
