@@ -1,0 +1,21 @@
+{
+  "updated": "2027-01-02T07:15:58Z",
+  "total": 11,
+  "countries": [
+    {
+      "id": "IN",
+      "name": "India",
+      "count": 7
+    },
+    {
+      "id": "US",
+      "name": "United States",
+      "count": 3
+    },
+    {
+      "id": "RU",
+      "name": "Russia",
+      "count": 1
+    }
+  ]
+}
